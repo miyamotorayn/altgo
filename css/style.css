@@ -37,3 +37,4 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:syste
 #go{margin-top:20px;padding:16px 40px;border-radius:30px;border:0;background:linear-gradient(90deg,#ff4fa3,#8a3ffc);color:#fff;font:800 18px system-ui}
 #map{width:100%;max-width:340px;aspect-ratio:1;display:block;margin:0 auto 12px;border-radius:50%;border:2px solid #8a3ffc}
 #go:disabled{opacity:.6}
+#goxr{margin-top:12px;padding:13px 24px;border-radius:30px;border:2px solid #00e5ff;background:#0008;color:#fff;font:700 14px system-ui}#goxr[hidden]{display:none}
