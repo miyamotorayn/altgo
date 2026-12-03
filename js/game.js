@@ -20,12 +20,44 @@ const loader=new THREE.GLTFLoader(),GL={},clock=new THREE.Clock();
 const loadAll=()=>Promise.all([...new Set(ALTS.map(a=>a.model))].map(u=>new Promise((ok,no)=>loader.load(u,g=>{GL[u]=g;ok()},undefined,no))));
 function makeAlt(t){const a=ALTS[t],g=GL[a.model],G=new THREE.Group(),m=THREE.SkeletonUtils.clone(g.scene);
  m.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.material=o.material.clone();o.material.color.set(a.tint);o.material.emissive=new THREE.Color(a.em)}});
- // размер и позиция считаются по костям скелета (рамка по геометрии у скинированных моделей Mixamo ошибается в десятки раз)
- m.updateMatrixWorld(true);let lo=1e9,hi=-1e9,hx=0,hz=0,hips=null;
- m.traverse(o=>{if(o.isBone){o.getWorldPosition(_w);lo=Math.min(lo,_w.y);hi=Math.max(hi,_w.y);if(!hips&&/hips/i.test(o.name))hips=_w.clone()}});
- if(!(hi>lo)){const bb=new THREE.Box3().setFromObject(m);lo=bb.min.y;hi=bb.max.y;hips=bb.getCenter(new THREE.Vector3())}
- const k=CFG.altH/((hi-lo)*1.03);m.scale.multiplyScalar(k);m.position.set(-hips.x*k,-lo*k,-hips.z*k);G.add(m);
- const mx=new THREE.AnimationMixer(m),cl0=THREE.AnimationClip.findByName(g.animations,a.anim||'SambaDance')||g.animations[0],cl=cl0&&new THREE.AnimationClip(cl0.name,cl0.duration,cl0.tracks.filter(t=>!t.name.endsWith('.position')));
+<<<<<<< HEAD
+
+  // размер и позиция считаются по костям скелета
+  m.updateMatrixWorld(true);
+  let lo = 1e9, hi = -1e9, hx = 0, hz = 0, hips = null;
+
+  m.traverse(o => {
+    if (o.isBone) {
+      o.getWorldPosition(_w);
+      lo = Math.min(lo, _w.y);
+      hi = Math.max(hi, _w.y);
+      if (!hips && /hips/i.test(o.name)) hips = _w.clone();
+    }
+  });
+
+  if (!(hi > lo)) {
+    const bb = new THREE.Box3().setFromObject(m);
+    lo = bb.min.y;
+    hi = bb.max.y;
+    hips = bb.getCenter(new THREE.Vector3());
+  }
+
+  const k = CFG.altH / ((hi - lo) * 1.03);
+  m.scale.multiplyScalar(k);
+  m.position.set(-hips.x * k, -lo * k, -hips.z * k);
+  G.add(m);
+
+  const mx = new THREE.AnimationMixer(m);
+  const cl0 = THREE.AnimationClip.findByName(
+    g.animations, a.anim || 'SambaDance'
+  ) || g.animations[0];
+
+  const cl = cl0 && new THREE.AnimationClip(
+    cl0.name,
+    cl0.duration,
+    cl0.tracks.filter(t => !t.name.endsWith('.position'))
+  );
+>>>>>>> e7fb8b2e589ceb6bf29b8cd54ee1818650223b79
  if(cl){const ac=mx.clipAction(cl);ac.play();mx.timeScale=CFG.animSpeed*(.8+Math.random()*.4);G.userData.mx=mx}
  const gl=new THREE.Mesh(new THREE.RingGeometry(.35,.43,32),new THREE.MeshBasicMaterial({color:a.g,transparent:true,opacity:.8,side:2}));gl.rotation.x=-Math.PI/2;gl.position.y=.02;G.add(gl);
  return G}
